@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+  h2 { margin: 0 0 16px; font-size: 18px; }
+  .tabs { display: flex; gap: 0; margin-bottom: 0; }
+  .tab { padding: 10px 20px; background: #e0e0e0; border: 1px solid #ccc; border-bottom: none; cursor: pointer; font-size: 14px; border-radius: 6px 6px 0 0; }
+  .tab.active { background: #fff; border-bottom: 1px solid #fff; margin-bottom: -1px; z-index: 1; }
+  .panel { display: none; background: #fff; border: 1px solid #ccc; padding: 20px; border-radius: 0 6px 6px 6px; }
+  .panel.active { display: block; }
+  .panel img { max-width: 390px; width: 100%; border-radius: 4px; }
+  .caption { margin-top: 12px; font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+<h2>Hero photo aspect ratio: tall building photo comparison</h2>
+<p style="font-size: 14px; color: #444; margin-bottom: 20px;">Skyhouse Orlando, 335 N Magnolia Ave. Same listing, same photo, three different sites.</p>
+<div class="tabs">
+  <div class="tab active" onclick="show('redfin')">Redfin</div>
+  <div class="tab" onclick="show('rent')">Rent</div>
+  <div class="tab" onclick="show('ag')">Apartments.com</div>
+</div>
+<div id="redfin" class="panel active">
+  <img src="redfin-skyhouse.png" alt="Redfin hero photo">
+  <div class="caption">Redfin uses a fixed landscape aspect ratio. The tall building photo gets squeezed down with empty space on the sides. The building is hard to see without tapping into the gallery.</div>
+</div>
+<div id="rent" class="panel">
+  <img src="rent-skyhouse.png" alt="Rent hero photo">
+  <div class="caption">Rent gives the photo more vertical height, so the building is bigger and easier to evaluate from the listing page.</div>
+</div>
+<div id="ag" class="panel">
+  <img src="ag-skyhouse.png" alt="Apartments.com hero photo">
+  <div class="caption">Apartments.com uses the tallest frame with left/right navigation arrows. The building is fully visible.</div>
+</div>
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
